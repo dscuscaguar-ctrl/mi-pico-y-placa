@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Mi Pico y Placa</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Pico y Placa">
+  <!-- Rutas RELATIVAS (sin "/" inicial) para que funcione en un subpath de GitHub Pages -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div id="city" class="city">Bogotá</div>
+    <div id="today" class="date"></div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <main>
+    <section id="view-home">
+      <h2>Mis vehículos</h2>
+      <div id="vehicles"></div>
+      <div id="empty-vehicles" class="empty" hidden>
+        <p>Aún no has registrado vehículos. Quedan guardados solo en este teléfono.</p>
+        <button id="btn-register-defaults" class="btn">Registrar mi carro y mi moto</button>
+        <button id="btn-add-vehicle" class="btn ghost">Agregar otra placa</button>
+      </div>
+      <button id="btn-add-vehicle-2" class="btn ghost" hidden>Agregar vehículo</button>
+      <div id="info" class="info"></div>
+    </section>
+
+    <section id="view-lookup" hidden>
+      <h2>Consultar placa</h2>
+      <form id="lookup-form" class="card" autocomplete="off">
+        <label>Placa <input id="lk-plate" maxlength="6" autocapitalize="characters" required></label>
+        <label>Tipo
+          <select id="lk-type"><option value="car">Carro particular</option><option value="motorcycle">Moto</option></select>
+        </label>
+        <label>Ciudad
+          <select id="lk-city"></select>
+        </label>
+        <button class="btn" type="submit">Consultar</button>
+      </form>
+      <div id="lookup-result"></div>
+      <button id="btn-save-plate" class="btn ghost" hidden>Guardar esta placa</button>
+      <h2>Placas guardadas</h2>
+      <div id="saved-plates"></div>
+    </section>
+  </main>
+
+  <nav class="tabs">
+    <button data-view="home" class="active">Hoy</button>
+    <button data-view="lookup">Consultar placa</button>
+  </nav>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
